@@ -1,0 +1,37 @@
+{
+  "name": "languages-speak",
+  "version": "1.0.0",
+  "description": "Canlı sesli/görüntülü arama çevirisi — tamamen yerel, WhatsApp/Zoom/Meet desteği",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @languages-speak/api\" \"npm run dev -w @languages-speak/web\"",
+    "dev:api": "npm run dev -w @languages-speak/api",
+    "dev:web": "npm run dev -w @languages-speak/web",
+    "build": "npm run build -w @languages-speak/web && npm run build -w @languages-speak/api",
+    "start": "npm run start -w @languages-speak/api",
+    "start:api": "npm run start -w @languages-speak/api",
+    "start:web": "npm run preview -w @languages-speak/web",
+    "preview": "npm run build && concurrently \"npm run start:api\" \"npm run start:web\"",
+    "typecheck": "npm run typecheck -w @languages-speak/shared && npm run typecheck -w @languages-speak/api && npm run typecheck -w @languages-speak/web",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:integration": "vitest run services/api/src/api.integration.test.ts",
+    "installer:stage": "powershell -ExecutionPolicy Bypass -File installer/scripts/Prepare-Staging.ps1",
+    "installer:run": "powershell -ExecutionPolicy Bypass -File installer/Install-LanguagesSpeak.ps1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/supertest": "^6.0.2",
+    "concurrently": "^9.1.2",
+    "supertest": "^7.1.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.9"
+  }
+}
